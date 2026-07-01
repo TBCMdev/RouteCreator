@@ -7,9 +7,11 @@ using Itinero.Profiles;
 
 namespace RouteCreator.src;
 
-public class RouteCreator : RouterBase
+public class RouteCreator(RouterDb Db) : RouterBase
 {
-    public override RouterDb Db => throw new NotImplementedException();
+    public override RouterDb Db => Router;
+
+    protected RouterDb Router { get; } = Db;
 
     public override Result<Route> BuildRoute<T>(IProfileInstance profile, WeightHandler<T> weightHandler, RouterPoint source, RouterPoint target, EdgePath<T> path, CancellationToken cancellationToken)
     {
